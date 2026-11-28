@@ -1,0 +1,93 @@
+{
+  "name": "ALPHA MD",
+  "description": "✦ ALPHA MD ✦ — WhatsApp Multi-Device Bot",
+  "keywords": [
+    "alpha-md",
+    "whatsapp-bot",
+    "baileys",
+    "multi-device"
+  ],
+  "stack": "container",
+  "env": {
+    "SESSION_ID": {
+      "description": "Your session ID (get it by running the bot locally first)",
+      "required": true,
+      "value": ""
+    },
+    "OWNER_NUMBER": {
+      "description": "ALPHA MD owner WhatsApp number with country code (no + sign)",
+      "required": true,
+      "value": "923008891580"
+    },
+    "MONGO_URL": {
+      "description": "MongoDB URL for persistent storage (recommended for Heroku)",
+      "required": false,
+      "value": ""
+    },
+    "POSTGRES_URL": {
+      "description": "PostgreSQL URL for persistent storage",
+      "required": false,
+      "value": ""
+    },
+    "MYSQL_URL": {
+      "description": "MySQL URL for persistent storage",
+      "required": false,
+      "value": ""
+    },
+    "BOT_NAME": {
+      "description": "✦ 𝐀𝐋𝐏𝐇𝐀 𝐌𝐃 ✦",
+      "required": false,
+      "value": "✦ 𝐀𝐋𝐏𝐇𝐀 𝐌𝐃 ✦"
+    },
+    "BOT_OWNER": {
+      "description": "ALPHA MD owner display name",
+      "required": false,
+      "value": "ALPHA MD"
+    },
+    "PREFIXES": {
+      "description": "Command prefixes separated by comma (e.g. .,!,/)",
+      "required": false,
+      "value": "."
+    },
+    "PACKNAME": {
+      "description": "Sticker pack name",
+      "required": false,
+      "value": "✦ ALPHA MD ✦"
+    },
+    "COMMAND_MODE": {
+      "description": "Bot mode: public or private",
+      "required": false,
+      "value": "public"
+    },
+    "TIMEZONE": {
+      "description": "Your timezone (e.g. Asia/Karachi, America/New_York)",
+      "required": false,
+      "value": "Asia/Karachi"
+    },
+    "REMOVEBG_KEY": {
+      "description": "Remove.bg API key for background removal",
+      "required": false,
+      "value": ""
+    }
+  },
+  "buildpacks": [
+    {
+      "url": "heroku/nodejs"
+    },
+    {
+      "url": "https://github.com/DuckyTeam/heroku-buildpack-imagemagick.git"
+    },
+    {
+      "url": "https://github.com/jonathanong/heroku-buildpack-ffmpeg-latest"
+    },
+    {
+      "url": "https://github.com/clhuang/heroku-buildpack-webp-binaries.git"
+    }
+  ],
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "basic"
+    }
+  }
+}

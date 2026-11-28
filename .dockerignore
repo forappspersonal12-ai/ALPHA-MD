@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+node_modules
+.git
+sessions
+session
+data/*.json
+temp
+tmp
+coverage
+*.log
